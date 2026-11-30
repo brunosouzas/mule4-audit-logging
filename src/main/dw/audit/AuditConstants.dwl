@@ -1,0 +1,42 @@
+%dw 2.0
+/**
+ * Generic audit vocabulary for MuleSoft operational logging.
+ *
+ * Domain-specific stages, event names and outcomes belong in the application's
+ * `dwl/audit/auditCustom.dwl` (see docs/CUSTOM-AUDIT.md).
+ *
+ * Import as: `import audit::AuditConstants as Core`
+ */
+
+// integrationType — how the flow connects (optional field on buildEvent)
+var INTEGRATION_REST_API = "REST_API"
+var INTEGRATION_REST_CLIENT = "REST_CLIENT"
+var INTEGRATION_MESSAGE_QUEUE = "MESSAGE_QUEUE"
+var INTEGRATION_SCHEDULER = "SCHEDULER"
+var INTEGRATION_EMAIL = "EMAIL"
+var INTEGRATION_EXTERNAL_API = "EXTERNAL_API"
+
+// eventType — reusable lifecycle milestones
+var EVENT_FLOW_START = "FLOW_START"
+var EVENT_FLOW_END = "FLOW_END"
+var EVENT_REQUEST_RECEIVED = "REQUEST_RECEIVED"
+var EVENT_REQUEST_COMPLETED = "REQUEST_COMPLETED"
+var EVENT_MESSAGE_RECEIVED = "MESSAGE_RECEIVED"
+var EVENT_MESSAGE_PUBLISHED = "MESSAGE_PUBLISHED"
+var EVENT_MESSAGE_PROCESSED = "MESSAGE_PROCESSED"
+var EVENT_RECORD_FETCHED = "RECORD_FETCHED"
+var EVENT_RECORD_SKIPPED = "RECORD_SKIPPED"
+var EVENT_CALLBACK_RECEIVED = "CALLBACK_RECEIVED"
+var EVENT_CALLBACK_PROCESSED = "CALLBACK_PROCESSED"
+var EVENT_CALLBACK_END = "CALLBACK_END"
+var EVENT_FLOW_ERROR = "FLOW_ERROR"
+var EVENT_ASYNC_ERROR = "ASYNC_ERROR"
+
+// outcome — generic business decisions
+var OUTCOME_SUCCESS = "SUCCESS"
+var OUTCOME_ERROR = "ERROR"
+var OUTCOME_NOT_FOUND = "NOT_FOUND"
+var OUTCOME_SKIPPED = "SKIPPED"
+var OUTCOME_PARTIAL = "PARTIAL"
+var OUTCOME_NO_ERRORS = "NO_ERRORS"
+var OUTCOME_ERRORS_FOUND = "ERRORS_FOUND"
